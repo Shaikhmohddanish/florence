@@ -83,9 +83,14 @@ main { padding-top: var(--nav-h); }
 .banner__copy { position: absolute; left: 62%; right: 2.6%; top: 14.6%; bottom: 10.6%; display: flex; flex-direction: column; }
 .banner__title { font-size: 3.45vw; font-weight: 400; letter-spacing: -0.02em; line-height: 1.07; }
 .banner__sub { margin-top: 1.7vw; font-size: 1.22vw; letter-spacing: 0.02em; text-transform: uppercase; }
+.banner__cc { display: inline-flex; align-items: center; gap: 0.45vw; align-self: flex-start; margin-top: 1.2vw; padding: 0.4vw 0.9vw 0.4vw 0.6vw; background: var(--banner-ink); color: #fff; font-size: 0.92vw; font-weight: 600; letter-spacing: 0.1em; line-height: 1.2; text-transform: uppercase; }
+.banner__cc .ico { width: 1.25vw; height: 1.25vw; color: var(--gold); }
 .banner__lockup { display: flex; align-items: center; margin-top: auto; }
-.lockup__by { max-width: 17.5vw; padding-right: 1.6vw; font-size: 1.5vw; font-weight: 400; line-height: 1.08; }
-.lockup__by > span:first-child { display: block; margin-bottom: 0.5vw; font-size: 0.92vw; font-weight: 500; letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase; }
+.lockup__by { padding-right: 1.6vw; }
+.lockup__by > span:first-child { display: block; margin-bottom: 0.7vw; font-size: 0.92vw; font-weight: 500; letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase; }
+.lockup__logos { display: flex; align-items: center; gap: 1.4vw; }
+.lockup__logo { width: auto; height: 4.4vw; } /* sized by eye: Bhaveshwar's name is small under its lotus */
+.lockup__logo--villa { height: 3.9vw; }
 .lockup__name { padding: 0.3vw 0 0.3vw 1.6vw; border-left: 0.15vw dotted currentColor; font-size: 2.7vw; font-weight: 400; letter-spacing: 0.01em; line-height: 1; text-transform: uppercase; }
 .lockup__name span { display: block; margin-top: 0.55vw; font-size: 1.1vw; font-weight: 500; letter-spacing: 0.1em; }
 .banner__price { margin: 2.1vw -1.8vw 0 -2vw; padding: 2.2vw 1.8vw 0 2vw; border-top: 0.15vw dotted currentColor; font-size: 1.12vw; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
@@ -189,7 +194,7 @@ main { padding-top: var(--nav-h); }
 .location__title { margin-bottom: 20px; font-size: clamp(24px, 2vw, 34px); font-weight: 500; letter-spacing: 3.6px; line-height: 1.1; }
 .location__sub { font-size: clamp(12px, 0.8vw, 14px); text-transform: uppercase; }
 .location__map { grid-area: map; aspect-ratio: 636 / 550; background: #e2ddd4; }
-.location__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
+.location__map iframe { display: block; width: 100%; height: 100%; border: 0; }
 .acc { grid-area: acc; margin-top: 22px; }
 .acc summary, .faq__list summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 15px 0; color: var(--ink-2); }
 .acc summary { padding-inline: 2%; border-bottom: 1px solid #000; font-size: clamp(14px, 1vw, 16px); text-transform: uppercase; }
@@ -201,6 +206,21 @@ main { padding-top: var(--nav-h); }
 .acc__list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 20px 5px 8px; font-size: 14px; }
 .acc__list .ico { width: 15px; height: 15px; stroke-width: 1.6; }
 .acc__list li > span:last-child { text-align: right; white-space: nowrap; }
+
+/* ---------- project updates: a status line and four steps ---------- */
+
+.updates__status { margin-top: 40px; font-size: clamp(18px, 1.6vw, 26px); font-weight: 500; text-align: center; text-wrap: balance; }
+.updates__status .ico { width: 1.2em; height: 1.2em; margin-right: 0.45em; color: var(--bronze-text); vertical-align: -0.25em; }
+.updates__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1000px; margin: 50px auto 0; padding: 0; list-style: none; }
+.updates__steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-inline: 10px; text-align: center; }
+.updates__steps li + li::before { content: ""; position: absolute; top: 17px; left: calc(-50% + 24px); right: calc(50% + 24px); height: 2px; background: #cfc6b8; }
+.updates__steps .is-done + li::before { background: var(--bronze); }
+.updates__dot { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 10px; border: 2px solid #cfc6b8; border-radius: 50%; background: var(--paper); color: #fff; }
+.updates__dot .ico { width: 22px; height: 22px; }
+.is-done .updates__dot { border-color: var(--bronze); background: var(--bronze); }
+.is-now .updates__dot { border-color: var(--bronze); box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 18px var(--bronze); }
+.updates__steps strong { font-size: 15px; font-weight: 600; }
+.updates__steps strong + span { color: var(--ink-2); font-size: 13px; }
 
 /* ---------- questions ---------- */
 
@@ -347,6 +367,7 @@ main { padding-top: var(--nav-h); }
   }
   .banner__copy > *, .banner__rera { animation: rise 1s var(--ease) both; }
   .banner__sub { animation-delay: 0.12s; }
+  .banner__cc { animation-delay: 0.18s; }
   .banner__lockup { animation-delay: 0.24s; }
   .banner__price { animation-delay: 0.34s; }
   .banner__photo img { animation: settle 1.8s var(--ease) both; }
@@ -386,8 +407,13 @@ main { padding-top: var(--nav-h); }
   .banner__title { font-size: min(6.2vw, 46px); line-height: 1.08; }
   .banner__sub { margin-top: 2.6vw; font-size: min(2.8vw, 16px); }
   .banner__lockup { margin-top: 7vw; }
-  .lockup__by { max-width: 46%; padding-right: 3vw; font-size: min(3.3vw, 22px); }
-  .lockup__by > span:first-child { margin-bottom: 1vw; font-size: min(1.95vw, 12px); }
+  .lockup__by { padding-right: 3vw; }
+  .lockup__by > span:first-child { margin-bottom: 1.6vw; font-size: min(1.95vw, 12px); }
+  .lockup__logos { gap: 2.6vw; }
+  .lockup__logo { height: min(11vw, 58px); }
+  .lockup__logo--villa { height: min(9.6vw, 50px); }
+  .banner__cc { gap: 1.6vw; margin-top: 3.2vw; padding: 1.4vw 3vw 1.4vw 2vw; font-size: min(2.8vw, 14px); }
+  .banner__cc .ico { width: min(3.8vw, 18px); height: min(3.8vw, 18px); }
   .lockup__name { padding-left: 3vw; border-left-width: 2px; font-size: min(5.3vw, 38px); }
   .lockup__name span { margin-top: 1vw; font-size: min(2.2vw, 14px); }
   .banner__price { margin: 4.5vw -7.6vw 0; padding: 3.4vw 7.6vw 4.6vw; border-top-width: 2px; font-size: min(2.8vw, 16px); }
@@ -402,6 +428,15 @@ main { padding-top: var(--nav-h); }
 }
 
 @media (max-width: 47.99rem) {
+  /* project updates run down the page: dot on the left, line to the next step */
+  .updates__steps { grid-template-columns: 1fr; max-width: 420px; margin-top: 34px; }
+  .updates__steps li { display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; align-items: start; padding: 0 0 26px; text-align: left; }
+  .updates__steps li + li::before { content: none; }
+  .updates__steps li:not(:last-child)::after { content: ""; position: absolute; top: 38px; bottom: 2px; left: 17px; width: 2px; background: #cfc6b8; }
+  .updates__steps li.is-done::after { background: var(--bronze); }
+  .updates__dot { grid-row: 1 / 3; margin: 0; }
+  .updates__steps li > strong, .updates__steps strong + span { grid-column: 2; }
+  .updates__steps strong { padding-top: 6px; }
   .container { width: calc(100% - 28px); }
   .section { padding-block: 34px; }
   .banner__photo { aspect-ratio: 1 / 1; }

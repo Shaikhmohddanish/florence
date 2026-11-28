@@ -40,6 +40,7 @@
 <symbol id="i-cctv" viewBox="0 0 24 24"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/> <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/> <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/> <path d="M2 21v-4"/> <path d="M7 9h.01"/></symbol>
 <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="m9 12 2 2 4-4"/></symbol>
 <symbol id="i-concierge-bell" viewBox="0 0 24 24"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/> <path d="M20 16a8 8 0 1 0-16 0"/> <path d="M12 4v4"/> <path d="M10 4h4"/></symbol>
 <symbol id="i-dices" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/> <path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/> <path d="M6 18h.01"/> <path d="M10 14h.01"/> <path d="M15 6h.01"/> <path d="M18 9h.01"/></symbol>
 <symbol id="i-door-open" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/> <path d="M2 20h3"/> <path d="M13 20h9"/> <path d="M10 12v.01"/> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></symbol>
@@ -95,8 +96,9 @@
       <div class="banner__copy">
         <h1 class="banner__title" id="banner-title">Homes that blossom beyond&nbsp;walls.</h1>
         <p class="banner__sub">1 &amp; 2 BHK homes opposite Khandeshwar station.</p>
+        <p class="banner__cc"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg>CC received</p>
         <div class="banner__lockup">
-          <p class="lockup__by"><span>A joint project by</span> Bhaveshwar Group &amp; Villa&nbsp;Group</p>
+          <div class="lockup__by"><span>A joint project by</span><span class="lockup__logos"><img class="lockup__logo" src="images/logo-bhaveshwar.png" width="290" height="170" alt="Bhaveshwar Group"><span class="visually-hidden"> and </span><img class="lockup__logo lockup__logo--villa" src="images/logo-villa.png" width="284" height="150" alt="Villa Group"></span></div>
           <p class="lockup__name">Florence <span>Sector 25, Kamothe</span></p>
         </div>
         <p class="banner__price">1 and 2 bed residences starting at ₹&nbsp;65&nbsp;lakh* (+&nbsp;taxes)</p>
@@ -265,7 +267,7 @@
           <p class="location__sub" data-reveal="fade-left">Opposite Khandeshwar station - Kamothe</p>
         </div>
         <div class="location__map" data-reveal="fade-left">
-          <iframe title="Map of the area around Khandeshwar railway station, Navi Mumbai" src="https://maps.google.com/maps?q=Khandeshwar%20railway%20station%2C%20Navi%20Mumbai&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe title="Map showing Florence in Sector 25, Kamothe, near Khandeshwar railway station" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12000!2d73.0990726117254!3d19.011255955211052!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7e9b806da4cb7%3A0xaa4ef523c18ebc18!2sFlorence!5e0!3m2!1sen!2sin!4v1759735525772!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
         <div class="acc" data-reveal="fade-right">
           <details name="connectivity" open>
@@ -289,6 +291,19 @@
             </ul>
           </details>
         </div>
+      </div>
+    </section>
+
+    <section class="section updates" id="updates" aria-labelledby="updates-title">
+      <div class="container">
+        <h2 class="heading" id="updates-title" data-reveal="fade-right" style="--d: .1s">Project Updates</h2>
+        <p class="updates__status" data-reveal="fade-up"><svg class="ico" aria-hidden="true"><use href="#i-calendar-check"/></svg>On track for possession in December&nbsp;2028</p>
+        <ol class="updates__steps">
+          <li class="is-done" data-reveal="fade-right" style="--d: .1s"><span class="updates__dot"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg></span><span class="visually-hidden">Done: </span><strong>MahaRERA registered</strong><span>P52000021274</span></li>
+          <li class="is-done" data-reveal="fade-right" style="--d: .2s"><span class="updates__dot"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg></span><span class="visually-hidden">Done: </span><strong>CC received</strong><span>Commencement certificate</span></li>
+          <li class="is-now" data-reveal="fade-right" style="--d: .3s"><span class="updates__dot"></span><span class="visually-hidden">Now: </span><strong>Construction under way</strong><span>On track</span></li>
+          <li class="" data-reveal="fade-right" style="--d: .4s"><span class="updates__dot"></span><span class="visually-hidden">Next: </span><strong>Possession</strong><span>December 2028</span></li>
+        </ol>
       </div>
     </section>
 
