@@ -1,4 +1,4 @@
-/* Florence landing page: the phone menu, the gallery (tabs, carousel, lightbox) and the scroll fade-ins.
+/* Florence landing page: the phone menu, the banner slideshow, the gallery (tabs, carousel, lightbox) and the scroll fade-ins.
  * Lead capture lives in lead.js. Everything here is an enhancement: without it the page still reads,
  * the gallery scrolls sideways and nothing stays hidden.
  */
@@ -19,6 +19,55 @@
   document.querySelectorAll('[role="tablist"]').forEach(initTabs);
   initReveal();
   initWhatsApp();
+  initHero();
+
+  // 7. Banner slideshow: three pictures, a new one every 5 seconds (Lavie's carousel timing), with dots and a
+  //    pause button. It waits while the pointer or keyboard focus is on it, and starts paused under reduced motion.
+  function initHero() {
+    var root = document.querySelector('[data-hero]');
+    if (!root) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.hero__slide'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.hero__dot'));
+    var pause = root.querySelector('.hero__pause');
+    if (slides.length < 2 || !pause) return;
+    var index = 0;
+    var timer = null;
+    var paused = reduceMotion.matches;
+    var hovered = false;
+    var focused = false; // keyboard focus only: a mouse click on a dot shouldn't stop the show
+
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function (slide, n) { slide.classList.toggle('is-active', n === index); });
+      dots.forEach(function (dot, n) {
+        if (n === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+    function schedule() {
+      window.clearInterval(timer);
+      timer = null;
+      if (!paused && !hovered && !focused && !document.hidden) timer = window.setInterval(function () { show(index + 1); }, 5000);
+    }
+    function setPaused(value) {
+      paused = value;
+      pause.setAttribute('aria-label', paused ? 'Play the slideshow' : 'Pause the slideshow');
+      pause.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+      schedule();
+    }
+
+    dots.forEach(function (dot, n) { dot.addEventListener('click', function () { show(n); schedule(); }); });
+    pause.addEventListener('click', function () { setPaused(!paused); });
+    root.addEventListener('mouseenter', function () { hovered = true; schedule(); });
+    root.addEventListener('mouseleave', function () { hovered = false; schedule(); });
+    root.addEventListener('focusin', function (event) {
+      try { focused = event.target.matches(':focus-visible'); } catch (e) { focused = true; }
+      schedule();
+    });
+    root.addEventListener('focusout', function (event) { if (!root.contains(event.relatedTarget)) { focused = false; schedule(); } });
+    document.addEventListener('visibilitychange', schedule);
+    setPaused(paused);
+  }
 
   // 6. The WhatsApp bubble steps aside while it would sit on the banner (short laptop windows, small phones),
   //    so it never covers the price line. Lavie's phone bar is separate and always shows.

@@ -79,7 +79,18 @@ main { padding-top: var(--nav-h); }
 .banner__photo { position: absolute; left: 4.5%; top: 8.7%; width: 55.25%; height: 81.3%; padding: 0.55vw; background: #fff; }
 .banner__photo picture { display: block; width: 100%; height: 100%; overflow: hidden; }
 .banner__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; } /* the family sits just right of centre */
-.banner__photo figcaption { position: absolute; right: 1.2vw; bottom: 0.9vw; color: #fff; font-size: max(9px, 0.5vw); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 1px 3px rgb(0 0 0 / 70%); }
+/* the slideshow: three pictures stacked in the frame; the active one fades in */
+.hero__track { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.hero__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s linear 0.9s; }
+.hero__slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.9s ease, visibility 0s; }
+.hero__controls { position: absolute; left: 1vw; bottom: 0.7vw; display: none; align-items: center; gap: 2px; }
+.js .hero__controls { display: flex; }
+.hero__dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero__dot::before { content: ""; position: absolute; inset: 7px; border: 1.5px solid #fff; border-radius: 50%; background: rgb(255 255 255 / 30%); box-shadow: 0 1px 3px rgb(0 0 0 / 50%); }
+.hero__dot[aria-current="true"]::before { background: #fff; }
+.hero__pause { display: grid; place-items: center; width: 28px; height: 28px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; background: rgb(0 0 0 / 45%); color: #fff; cursor: pointer; }
+.hero__pause .ico { width: 12px; height: 12px; fill: currentColor; stroke: none; }
+.hero__tag { position: absolute; right: 1.2vw; bottom: 0.9vw; color: #fff; font-size: max(9px, 0.5vw); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 1px 3px rgb(0 0 0 / 70%); }
 .banner__copy { position: absolute; left: 62%; right: 2.6%; top: 14.6%; bottom: 10.6%; display: flex; flex-direction: column; }
 .banner__title { font-size: 3.45vw; font-weight: 400; letter-spacing: -0.02em; line-height: 1.07; }
 .banner__sub { margin-top: 1.7vw; font-size: 1.22vw; letter-spacing: 0.02em; text-transform: uppercase; }
@@ -95,7 +106,7 @@ main { padding-top: var(--nav-h); }
 .lockup__name span { display: block; margin-top: 0.55vw; font-size: 1.1vw; font-weight: 500; letter-spacing: 0.1em; }
 .banner__price { margin: 2.1vw -1.8vw 0 -2vw; padding: 2.2vw 1.8vw 0 2vw; border-top: 0.15vw dotted currentColor; font-size: 1.12vw; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
 .banner__rera { position: absolute; top: 1.4%; right: 1.35%; display: flex; align-items: flex-start; gap: 0.35vw; font-size: max(8px, 0.58vw); line-height: 1.25; text-align: right; }
-.banner__rera img { width: clamp(44px, 2.7vw, 60px); height: auto; image-rendering: pixelated; }
+.banner__rera img { width: clamp(44px, 2.7vw, 60px); height: auto; }
 .banner__tc { position: absolute; top: 72%; right: 1.1%; color: #5d6168; font-size: max(8px, 0.52vw); transform: rotate(180deg); writing-mode: vertical-rl; }
 
 /* ---------- shared pieces ---------- */
@@ -256,7 +267,7 @@ main { padding-top: var(--nav-h); }
 .footer { padding: 30px 0 34px; background: #000; color: #fff; text-align: center; }
 .footer__logo { width: auto; height: 110px; margin-inline: auto; }
 .footer__qr { margin-top: 25px; }
-.footer__qr img { width: 100px; height: 100px; margin-inline: auto; image-rendering: pixelated; }
+.footer__qr img { width: 120px; height: 120px; margin-inline: auto; }
 .footer__qr figcaption { margin-top: 16px; font-size: 15px; text-transform: uppercase; }
 .footer__line { margin-top: 20px; font-size: clamp(13px, 1vw, 15px); }
 .footer a { color: #fff; text-underline-offset: 3px; }
@@ -370,7 +381,7 @@ main { padding-top: var(--nav-h); }
   .banner__cc { animation-delay: 0.18s; }
   .banner__lockup { animation-delay: 0.24s; }
   .banner__price { animation-delay: 0.34s; }
-  .banner__photo img { animation: settle 1.8s var(--ease) both; }
+  .hero__slide.is-active img { animation: settle 6s ease-out both; } /* a slow settle while each picture shows */
   .enquiry[open] { animation: pop 0.3s var(--ease); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
@@ -402,7 +413,8 @@ main { padding-top: var(--nav-h); }
   .banner__rera { position: static; order: -1; align-self: flex-end; margin: 0 -4.6vw 10px 0; font-size: max(8px, 1.5vw); }
   .banner__rera img { width: 44px; }
   .banner__photo { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 3; padding: 1.4vw; }
-  .banner__photo figcaption { right: 3vw; bottom: 2.4vw; font-size: 9px; }
+  .hero__tag { right: 3vw; bottom: 2.4vw; font-size: 9px; }
+  .hero__controls { left: 2.4vw; bottom: 1.4vw; }
   .banner__copy { position: static; padding-top: 5vw; }
   .banner__title { font-size: min(6.2vw, 46px); line-height: 1.08; }
   .banner__sub { margin-top: 2.6vw; font-size: min(2.8vw, 16px); }
