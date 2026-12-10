@@ -17,8 +17,7 @@
   var SUBSOURCE = ' Florence Kamothe Website';
 
   var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
-  var POPUP_DELAY_MS = 2000; // the client asked for the invitation 2 seconds after the page opens (10 Dec 2026)
-  var POPUP_KEY = 'florence_popup';
+  var POPUP_DELAY_MS = 2000; // the client's rule: 2 s after the page opens and 2 s after every close, until a lead is sent
   var LEAD_KEY = 'florence_lead';
   var THANK_YOU_URL = 'thankyou.html?=';
   var SALES_PHONE = '+91 98331 79999';
@@ -77,7 +76,6 @@
       if (!trigger) return;
       event.preventDefault();
       opener = trigger;
-      set(POPUP_KEY, '1'); // they found the form themselves, so the timed invitation stays away
       openLead({
         title: trigger.getAttribute('data-title'),
         source: trigger.getAttribute('data-lead'),
@@ -92,18 +90,24 @@
     dialog.addEventListener('close', function () {
       if (opener && document.body.contains(opener)) opener.focus();
       opener = null;
+      scheduleInvite(); // closed without sending: the invitation comes back
     });
 
-    // 3. The timed invitation: once a visit, never after a lead, never over another dialog.
-    if (store && !get(POPUP_KEY) && !get(LEAD_KEY)) {
-      window.setTimeout(function () {
+    // 3. The timed invitation (the client's rule): it opens 2 s after the page loads and again 2 s after every
+    //    close, until the visitor sends a lead. It never opens over another dialog or while someone is typing in
+    //    a form; then it looks again 2 s later.
+    var inviteTimer = null;
+    function scheduleInvite() {
+      window.clearTimeout(inviteTimer);
+      if (!store || get(LEAD_KEY)) return;
+      inviteTimer = window.setTimeout(function () {
         var typing = document.activeElement && document.activeElement.closest && document.activeElement.closest('form');
-        if (get(POPUP_KEY) || get(LEAD_KEY) || typing || document.querySelector('dialog[open]')) return;
-        set(POPUP_KEY, '1');
+        if (typing || document.querySelector('dialog[open]')) { scheduleInvite(); return; }
         opener = document.activeElement;
         openLead({ title: 'Pre-register for the best offers', source: 'auto-popup' });
       }, POPUP_DELAY_MS);
     }
+    scheduleInvite();
   }
 
   // 4. One form: validation on blur once typed in, then live while wrong; send on submit.
@@ -115,9 +119,6 @@
     var submitText = submitLabel.textContent;
     var formError = form.querySelector('[data-form-error]');
     var sending = false;
-
-    // Someone who has started a form never gets the timed invitation on top of it.
-    form.addEventListener('focusin', function () { set(POPUP_KEY, '1'); });
 
     function checkName() {
       var value = nameInput.value.trim();
