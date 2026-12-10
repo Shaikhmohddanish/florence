@@ -17,7 +17,7 @@
   var SUBSOURCE = ' Florence Kamothe Website';
 
   var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
-  var POPUP_DELAY_MS = 25000;
+  var POPUP_DELAY_MS = 2000; // the client asked for the invitation 2 seconds after the page opens (10 Dec 2026)
   var POPUP_KEY = 'florence_popup';
   var LEAD_KEY = 'florence_lead';
   var THANK_YOU_URL = 'thankyou.html?=';
